@@ -11,6 +11,16 @@ export type Work = {
 
 export const portfolio: Work[] = [
   {
+    title: 'こどものいうとおり',
+    text: '子どもの「言ったもん勝ち」の言葉で、大人の「ダメ」を上書きしていくゲーム。ブラウザで遊べます（まだ試作）。',
+    href: 'https://maruo-works.com/kodomo/',
+  },
+  {
+    title: 'ハリネズミをなでる',
+    text: '針の向きに沿ってなでると落ち着き、逆なですると丸まる。ブラウザでさわれるハリネズミ。今の自分のAIの映像のレベルや、作成までの時間などを測るために作りました。',
+    href: 'https://maruo-works.com/hedgehog/',
+  },
+  {
     title: 'このサイト（maruo-works.com）',
     text: '1枚の CD に見立てた、この個人サイト。自分のドメインで公開しています。表示の速さは Google の測定（2026年10月・スマホ）で 97 点。',
     href: 'https://github.com/maruo-works/maruo-works.github.io',
