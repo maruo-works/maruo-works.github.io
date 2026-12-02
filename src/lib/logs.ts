@@ -14,6 +14,7 @@ export function logSummary(log: Log, length = 80): string {
   const text = (log.body ?? '')
     .replace(/^import .*$/gm, '')
     .replace(/<[^>]+>/g, '')
+    .replace(/^\s*(?:[-+]|\d+\.)\s+/gm, '')
     .replace(/[#*_>`|\[\]()!]/g, '')
     .replace(/\s+/g, ' ')
     .trim();

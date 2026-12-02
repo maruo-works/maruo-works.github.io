@@ -63,7 +63,7 @@ export async function renderOg({ kicker, title, foot }: OgInput): Promise<Buffer
         el(
           'div',
           { display: 'flex', flexWrap: 'wrap', fontFamily: 'Mincho', fontSize: titleSize, lineHeight: 1.5, color: BLACK, letterSpacing: '0.06em' },
-          phrases.parse(title).map((p) => el('span', { whiteSpace: 'nowrap' }, p)),
+          phrases.parse(title).map((p) => el('span', { whiteSpace: 'nowrap', flexShrink: 0 }, p)),
         ),
       ]),
       el('div', { display: 'flex', alignItems: 'center' }, [
