@@ -10,6 +10,6 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute<{ log: Log }> = async ({ props }) => {
-  const png = await renderOg({ kicker: '短いログ', title: props.log.data.title, foot: formatDate(props.log.data.date) });
+  const png = await renderOg({ kicker: '', title: props.log.data.title, foot: formatDate(props.log.data.date) });
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };

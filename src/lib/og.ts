@@ -54,16 +54,23 @@ export async function renderOg({ kicker, title, foot }: OgInput): Promise<Buffer
     loadFont('Courier Prime', 400, foot),
     jacketPhoto(),
   ]);
-  const titleSize = title.length > 30 ? 44 : title.length > 18 ? 52 : 60;
+  const parts = phrases.parse(title);
+  // 改行しないかたまり（parts）の一番長いものが、左の白い部分（左右の余白 64px を除いた幅）に収まる大きさにする
+  const PAD = 64;
+  const textWidth = OG_WIDTH - OG_HEIGHT - PAD * 2;
+  const widthAt = (size: number, s: string) =>
+    [...s].reduce((w, c) => w + (/[ -~]/.test(c) ? size * 0.62 : size) + size * 0.06, 0);
+  let titleSize = title.length > 30 ? 44 : title.length > 18 ? 52 : 60;
+  while (titleSize > 32 && Math.max(...parts.map((p) => widthAt(titleSize, p))) > textWidth) titleSize -= 2;
 
   const tree = el('div', { width: OG_WIDTH, height: OG_HEIGHT, display: 'flex', background: '#fff' }, [
-    el('div', { width: OG_WIDTH - OG_HEIGHT, height: OG_HEIGHT, display: 'flex', flexDirection: 'column', padding: '64px 56px 56px 64px' }, [
-      el('div', { display: 'flex', fontFamily: 'Mincho', fontSize: 24, color: BLUE, letterSpacing: '0.3em' }, `${name}　${kicker}`),
+    el('div', { width: OG_WIDTH - OG_HEIGHT, height: OG_HEIGHT, display: 'flex', flexDirection: 'column', padding: `64px ${PAD}px 56px ${PAD}px` }, [
+      el('div', { display: 'flex', fontFamily: 'Mincho', fontSize: 24, color: BLUE, letterSpacing: '0.3em' }, kicker ? `${name}　${kicker}` : name),
       el('div', { display: 'flex', flexGrow: 1, alignItems: 'center' }, [
         el(
           'div',
           { display: 'flex', flexWrap: 'wrap', fontFamily: 'Mincho', fontSize: titleSize, lineHeight: 1.5, color: BLACK, letterSpacing: '0.06em' },
-          phrases.parse(title).map((p) => el('span', { whiteSpace: 'nowrap', flexShrink: 0 }, p)),
+          parts.map((p) => el('span', { whiteSpace: 'nowrap', flexShrink: 0 }, p)),
         ),
       ]),
       el('div', { display: 'flex', alignItems: 'center' }, [
