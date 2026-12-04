@@ -54,7 +54,14 @@ export async function renderOg({ kicker, title, foot }: OgInput): Promise<Buffer
     loadFont('Courier Prime', 400, foot),
     jacketPhoto(),
   ]);
-  const parts = phrases.parse(title);
+  // 「」の中は途中で改行しない（例：「年収の壁」が2行に割れないようにする。2026-12-04 本人）
+  const parts = phrases.parse(title).reduce<string[]>((acc, p) => {
+    const last = acc[acc.length - 1];
+    const open = (s: string) => (s.match(/「/g)?.length ?? 0) - (s.match(/」/g)?.length ?? 0);
+    if (last !== undefined && open(last) > 0) acc[acc.length - 1] = last + p;
+    else acc.push(p);
+    return acc;
+  }, []);
   // 改行しないかたまり（parts）の一番長いものが、左の白い部分（左右の余白 64px を除いた幅）に収まる大きさにする
   const PAD = 64;
   const textWidth = OG_WIDTH - OG_HEIGHT - PAD * 2;
